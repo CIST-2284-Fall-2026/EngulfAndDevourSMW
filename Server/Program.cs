@@ -37,6 +37,7 @@ builder.Services.AddIdentityCore<ApplicationUser>(options =>
         options.SignIn.RequireConfirmedAccount = true;
         options.Stores.SchemaVersion = IdentitySchemaVersions.Version3;
     })
+    .AddRoles<IdentityRole>() // added this line after adding an admin role
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddSignInManager()
     .AddDefaultTokenProviders();
@@ -74,5 +75,62 @@ app.MapRazorComponents<App>()
 
 // Add additional endpoints required by the Identity /Account Razor components.
 app.MapAdditionalIdentityEndpoints();
+
+// Add default admin and roles if they don't exist
+
+using (var scope = app.Services.CreateScope())
+{
+    // Add roles if they don't exist
+    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+    var roleNames = new[] { "Admin" }; // Additional roles can be added later
+    foreach (var roleName in roleNames)
+    {
+        if (!await roleManager.RoleExistsAsync(roleName))
+        {
+            IdentityRole role = new IdentityRole(roleName);
+            await roleManager.CreateAsync(role);
+        }
+    }
+
+    // Add default admin user if they don't exist
+    // This portion differs slightly from the provided function in class. I was troubleshooting and ChatGPT suggested this. 
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+
+    string? email = builder.Configuration["Admin:Email"];
+    string? password = builder.Configuration["Admin:Password"];
+
+    if (!string.IsNullOrEmpty(email) && !string.IsNullOrEmpty(password))
+    {
+        var user = await userManager.FindByEmailAsync(email);
+
+        if (user == null)
+        {
+            user = new ApplicationUser
+            {
+                Email = email,
+                UserName = email,
+                EmailConfirmed = true
+            };
+
+            var results = await userManager.CreateAsync(user, password);
+            // This check was added because, previously, I coded an invalid password into secrets.json, and it was being rejected. This was happening silently because there was no check on if creating the user succeeded or failed
+            if (!results.Succeeded)
+            {
+                throw new Exception(
+                    string.Join("; ", results.Errors.Select(e => e.Description)));
+            }
+        }
+
+        // Assign the Admin role if the user isn't already in it
+        if (!await userManager.IsInRoleAsync(user, "Admin"))
+        {
+            await userManager.AddToRoleAsync(user, "Admin");
+        }
+    }
+    else
+    {
+        throw new Exception("Admin email or password is missing from User Secrets.");
+    }
+}
 
 app.Run();
