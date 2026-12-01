@@ -7,6 +7,9 @@
 @inject IReserveStudyService RS
 @inject IJSRuntime JS
 
+@* This page is only visible to authorized users. Currently, that is any authenticated user. *@
+@attribute [Authorize]
+
 @* Title of the tab in browser *@
 <PageTitle>Reserve Study</PageTitle>
 

@@ -1,8 +1,10 @@
 @page "/future-value"
+@using Server.Components.SubComponents
 
 @rendermode InteractiveServer
 
-@using Server.Components.SubComponents
+@* This page is only visible to authorized users. Currently, that is any authenticated user. *@
+@attribute [Authorize]
 
 <PageTitle>Future Value Calculator</PageTitle>
 
