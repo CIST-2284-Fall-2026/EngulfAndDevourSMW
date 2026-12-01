@@ -1,5 +1,3 @@
-using System.Reflection.Metadata;
-
 namespace Common.Models
 {
     /// <summary>
