@@ -6,5 +6,6 @@ namespace Common.Interfaces
     {
         Task AddSubmissionAsync(ContactSubmission submission);
         Task<List<ContactSubmission>> GetAllSubmissionsAsync();
+        Task DeleteSubmissionAsync(ContactSubmission submission);
     }
 }
