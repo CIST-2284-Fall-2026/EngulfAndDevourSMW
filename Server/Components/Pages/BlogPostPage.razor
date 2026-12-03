@@ -1,0 +1,54 @@
+@page "/blog/{Id:guid}"
+@using Common.Interfaces
+
+@inject IBlogPostDAL DAL
+
+<PageTitle>Blog Post</PageTitle>
+
+<div class="container">
+    @if (isLoading)
+    {
+        <p>Loading post...</p>
+    }
+    else if (blogPost == null)
+    {
+        <h3>Post Not Found</h3>
+        <p>The requested blog post could not be found.</p>
+
+        <a href="/blog" class="btn btn-primary">Return to Blog</a>
+    }
+    else
+    {
+        <h2>@blogPost.Title</h2>
+
+        <p class="text-muted">
+            By @blogPost.Author |
+            @blogPost.DatePosted.ToString("MMMM d, yyyy")
+        </p>
+
+        <hr />
+
+        <div style="white-space: pre-wrap;">
+            @blogPost.Content
+        </div>
+
+        <hr />
+
+        <a href="/blog" class="btn btn-primary">Back to Blog</a>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public Guid Id { get; set; }
+
+    private BlogPost? blogPost;
+    private bool isLoading = true;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        isLoading = true;
+        blogPost = await DAL.GetByIdAsync(Id);
+        isLoading = false;
+    }
+}

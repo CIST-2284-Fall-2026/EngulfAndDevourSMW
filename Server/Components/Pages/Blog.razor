@@ -1,0 +1,38 @@
+@page "/blog"
+@using Common.Interfaces
+@using DocumentFormat.OpenXml.Office2010.Excel
+
+@rendermode InteractiveServer
+
+@inject IBlogPostDAL DAL
+
+<PageTitle>Blog</PageTitle>
+
+<h3 class="text-center">Welcome to the Blog Page!</h3>
+
+<ul class="text-center list-unstyled">
+    @if(posts.Count == 0)
+    {
+        <li>No Posts Available</li>
+    }
+    else
+    {
+        foreach (var post in posts)
+        {
+            <li class="mb-5">
+                Author: @post.Author <br />
+                Title: @post.Title <br />
+                Date Posted: @post.DatePosted <br />
+                <a href="@($"/blog/{post.ID}")" class="btn btn-primary">View</a>
+            </li>
+        }
+    }
+</ul>
+
+@code {
+    private List<BlogPost> posts = new();
+    protected override async Task OnInitializedAsync()
+    {
+        posts = await DAL.GetAllAsync();
+    }
+}

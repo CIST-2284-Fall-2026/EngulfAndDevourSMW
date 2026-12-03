@@ -48,6 +48,7 @@ builder.Services.AddTransient<IBalanceSheetService, BalanceSheetService>();
 builder.Services.AddTransient<ILineItemsDAL, LineItemsDAL>();
 builder.Services.AddTransient<IRSComponentsDAL, RSComponentsDAL>();
 builder.Services.AddTransient<IContactSubmissionDAL, ContactSubmissionDAL>();
+builder.Services.AddTransient<IBlogPostDAL, BlogPostDAL>();
 
 var app = builder.Build();
 
