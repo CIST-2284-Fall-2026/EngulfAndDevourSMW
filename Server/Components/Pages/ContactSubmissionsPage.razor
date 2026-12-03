@@ -1,9 +1,9 @@
 @page "/contact-submissions"
 @using Common.Interfaces
-@using DocumentFormat.OpenXml.Drawing.Charts
 
 @rendermode InteractiveServer
 
+@* Injecting the DAL *@
 @inject IContactSubmissionDAL DAL
 
 @attribute [Authorize]
@@ -12,6 +12,7 @@
 
 <h3 class="text-center">Contact Submissions</h3>
 
+@* Displays the list of submissions, with delete buttons *@
 <ul class="text-center list-unstyled">
     @if(submissions.Count == 0)
     {
@@ -19,6 +20,7 @@
     }
     else
     {
+        @* If the user clicks delete, asks if they are sure *@
         @if(confirmDelete)
         {
             <p>Are you sure?</p> 
@@ -39,18 +41,24 @@
 </ul>
 
 @code {
+    // Stores a submission to be deleted
     public ContactSubmission submissionToDelete = new();
+    // List of submissions
     public List<ContactSubmission> submissions = new();
+    // Bool tracking if the user really wants to delete a submission
     public bool confirmDelete = false;
+    // Gets submission from the database on initialized
     protected override async Task OnInitializedAsync()
     {
         submissions = await DAL.GetAllSubmissionsAsync();
     }
+    // Flags the submission for deletion
     public void ConfirmDelete(ContactSubmission submission)
     {
         submissionToDelete = submission;
         confirmDelete = true;
     }
+    // Deletes the sumbission to delete from the database and the list, resets variables
     public async Task DeleteSubmission()
     {
         await DAL.DeleteSubmissionAsync(submissionToDelete);
@@ -58,6 +66,7 @@
         submissions.Remove(submissionToDelete);
         submissionToDelete = new();
     }
+    // Cancels deletion
     public void CancelDelete()
     {
         confirmDelete = false;

@@ -1,10 +1,12 @@
 @page "/blog/{Id:guid}"
 @using Common.Interfaces
 
+@* Injecting the blog post DAL *@
 @inject IBlogPostDAL DAL
 
 <PageTitle>Blog Post</PageTitle>
 
+@* If the post loads successfully, it is displayed. ChatGPT provided the design for this page, and I liked it enough to keep it *@
 <div class="container">
     @if (isLoading)
     {
@@ -39,12 +41,14 @@
 </div>
 
 @code {
+    // Id is passed in to the URL and stored here
     [Parameter]
     public Guid Id { get; set; }
-
+    // Stores the incoming blog post
     private BlogPost? blogPost;
+    // Tracks if the database call has completed
     private bool isLoading = true;
-
+    // Loads the blog post by id on parameter set
     protected override async Task OnParametersSetAsync()
     {
         isLoading = true;

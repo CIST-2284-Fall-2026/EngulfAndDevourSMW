@@ -2,12 +2,14 @@
 @using Common.Interfaces
 
 @rendermode InteractiveServer
+@* Injecting the contact form DAL *@
 @inject IContactSubmissionDAL DAL
 
 <PageTitle>Contact</PageTitle>
 
 <h3>Contact Us</h3>
 
+@* Editform bount to a model object, calls handleValidSubmit on valid submit *@
 <EditForm model="submission" onValidSubmit="HandleValidSubmit">
     <DataAnnotationsValidator />
     <ValidationSummary />
@@ -21,12 +23,15 @@
     <InputText class="form-control" @bind-value="submission.Message"></InputText>
     <button type="submit" class="btn btn-primary mt-3 mb-3">Submit</button>
 </EditForm>
-
+@* Alerts the user after a valid submission *@
 <p>@message</p>
 
 @code {
+    // User alert message
     public string message = string.Empty;
+    // Data model to store the submission
     public ContactSubmission submission = new();
+    // Adds the submission to the database and resets the model
     public async Task HandleValidSubmit()
     {
         await DAL.AddSubmissionAsync(submission);
