@@ -30,5 +30,10 @@ namespace Server.Data.DALs
         {
             return await this.context.ContactSubmissions.ToListAsync();
         }
+        // Returns a submission matching the porvided GUID
+        public async Task<ContactSubmission?> GetSubmissionByIdAsync(Guid id)
+        {
+            return await this.context.ContactSubmissions.FirstOrDefaultAsync(s => s.Id == id);
+        }
     }
 }

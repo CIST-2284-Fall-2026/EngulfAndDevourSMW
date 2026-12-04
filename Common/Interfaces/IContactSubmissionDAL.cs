@@ -24,5 +24,11 @@ namespace Common.Interfaces
         /// <param name="submission">Submission to delete</param>
         /// <returns>Async task</returns>
         Task DeleteSubmissionAsync(ContactSubmission submission);
+        /// <summary>
+        /// Gets a contact submission by its ID
+        /// </summary>
+        /// <param name="id">Contact submission id</param>
+        /// <returns>Contact submission</returns>
+        Task<ContactSubmission?> GetSubmissionByIdAsync(Guid id);
     }
 }
