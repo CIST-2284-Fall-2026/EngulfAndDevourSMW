@@ -10,10 +10,12 @@
 
 <PageTitle>Submissions</PageTitle>
 
-<h3 class="text-center">Contact Submissions</h3>
+<h3 class>Contact Submissions</h3>
+<br />
+<hr />
 
-@* Displays the list of submissions, with delete buttons *@
-<ul class="text-center list-unstyled">
+@* Displays the list of submissions, with delete buttons. While it is loading data for the first time, alerts the user *@
+<ul class="list-unstyled">
     @if (isLoading)
     {
         <li>Loading...</li>
@@ -26,21 +28,22 @@
         }
         else
         {
-            @* If the user clicks delete, asks if they are sure *@
-            @if(confirmDelete)
-            {
-                <p>Are you sure?</p> 
-                <button class="btn btn-danger mb-5" @onclick="DeleteSubmission">Yes</button>
-                <button class="btn btn-primary mb-5" @onclick="CancelDelete">No</button>
-            }
             foreach (var submission in submissions)
             {
-                <li class="mb-5">
+                <li>
                     Name: @submission.Name 
                     <br /> Email: @submission.Email 
                     <br /> Subject: @submission.Subject 
-                    <br /> Message: @submission.Message 
+                    <br /> Message: @submission.Message
                     <br /> <button class="btn btn-danger" @onclick="() => ConfirmDelete(submission)">Delete</button>
+                    @if(confirmDelete && submissionToDelete.Id == submission.Id)
+                    {
+                        @* If the user clicks delete, asks if they are sure, with confirm/cancel buttons *@
+                        <li class="mt-2">Are you sure?</li> 
+                        <button class="btn btn-danger" @onclick="DeleteSubmission">Yes</button>
+                        <button class="btn btn-primary" @onclick="CancelDelete">No</button>
+                    }
+                    <hr />
                 </li>
             }
         }

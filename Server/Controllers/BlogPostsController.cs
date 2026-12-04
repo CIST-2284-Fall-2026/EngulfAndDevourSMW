@@ -17,7 +17,7 @@ namespace Server.Controllers
             this.dal = dal;
         }
 
-        // 
+        // Gets the blog posts from the database and provides them as JSON objects at the URL
         [HttpGet]
         [AllowAnonymous]
         public async Task<IActionResult> GetAllAsync()
@@ -25,7 +25,7 @@ namespace Server.Controllers
             var posts = await this.dal.GetAllAsync();
             return Ok(posts);
         }
- 
+        // Gets a blog post by ID from the database and provides it as JSON at the URL
         [HttpGet("{id}")]
         [AllowAnonymous]
         public async Task<IActionResult> GetByIdAsync(Guid id)

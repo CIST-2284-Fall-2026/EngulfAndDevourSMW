@@ -15,20 +15,28 @@
 @* Listing each blog post and adding a view button *@
 <div class = container>
     <ul class="list-unstyled">
-        @if(posts.Count == 0)
+        @* When first loading data, shows the user a loading message *@
+        @if (isLoading)
         {
-            <li>No Posts Available</li>
+            <li>Loading...</li>
         }
         else
         {
-            foreach (var post in posts)
+           @if(posts.Count == 0)
             {
-                <li>
-                    Author: @post.Author -- Title: @post.Title -- Date Posted: @post.DatePosted
-                    <a href="@($"/blog/{post.ID}")" class="btn btn-primary btn-sm float-end">View</a>
-                    <hr />
-                </li>
+                <li>No Posts Available</li>
             }
+            else
+            {
+                foreach (var post in posts)
+                {
+                    <li>
+                        Author: @post.Author -- Title: @post.Title -- Date Posted: @post.DatePosted
+                        <a href="@($"/blog/{post.ID}")" class="btn btn-primary btn-sm float-end">View</a>
+                        <hr />
+                    </li>
+                }
+            } 
         }
     </ul>
 </div>
@@ -37,6 +45,8 @@
 @code {
     // Stores the list of blog posts
     private List<BlogPost> posts = new();
+    // Boolean to help alert user when data is loading
+    bool isLoading = true;
     // Utilizing OnAfterRender to set the data after the page renders, ensuring no flashing data on the page
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -44,6 +54,7 @@
         {
             // Gets the blog posts from the database
             posts = await DAL.GetAllAsync();
+            isLoading = false;
             StateHasChanged();
         }
     }

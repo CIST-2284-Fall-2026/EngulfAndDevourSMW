@@ -1,18 +1,10 @@
 # Engulf&DevourSMW
-This update introduces Authentication and Authorization, plus a Contact Form and Blog Page. You can now login with a default admin login. This is stored in secrets.JSON, but as this is just an academic exercise, I will provide the credentials here: Email: admin@engulfanddevour.net Password: Password12345!. You can also click the Register link in the nav menu and register your own email and password. This program does have an admin role assigned to the admin account, but that is not necessary to visit any authentication portions of the site. All you need is to be signed in.  
+This update moved the blog and contact form pages to the Client side, utlizing WebAssembly instead of InteractiveServer rendering. This involved creating new Client-side Data Access Layers for Blog Posts and Contact Submissions alongside API Controllers to access the database. Ultimately, when the Client-side pages need database access, their DAL uses an httpClient to access the API endpoints. There, an HTTP request is made and the API Controllers run the associated methods to Get, Post, or Delete. There is no update functionality for the Contact Submissions (the design is simulating contact forms being submitted by users and reviewed by someone else, so there's no reason to edit the forms). Blog Posts only have read functionality; you can get all blog posts or get a specific one by ID. If I continue work on this application, I will add add/update/delete functionality to blog posts and have a page where you can write and submit a blog post.  
   
-Public Pages:  
-Landing Page  
-Blog Page  
-Register/Login Links (Once authenticated, you instead see Logout, an Account page, and a hidden Contact Submissions link)  
-Contact Us  
+Since WASM pages pre-render on the server first, and then the browser, populating a page from a database can happen twice, causing flashing data on pages. This is dealt with by setting the data after the page is rendered if it was the first render.  
   
-Protected Pages:  
-Future Value Calculator  
-Balance Sheet  
-Reserve Study  
-Contact Submissions  
+DTOs are not utilized in this application, as the existing data models were sufficient for database calls. DTOs can be useful when working with objects that have many-to-many relationships, particularly when related objects need to be included in API responses. I will utilize the example from our class tutorials: A Badges table and an Evaluators table with a many-to-many relationship. Each badge has a list of evaluators associated with it, and each evaluator has a list of associated badges. A DTO could be used to transfer a badge along with its related evaluators, or an evaluator along with their related badges, through an API call. This allows related data to be included in the response without requiring additional API requests to retrieve each related object.  
   
-The contact form follows the same pattern as other pages utilizing database persistence. I did something similar for the Blog Page, but users can only view content, so it is read only. It utilizes a Data Access Layer (with an associated interface) to access the database. This is injected into the page and used to fetch database content or add/remove submissions from the database. The database table is based on a data model, just like Balance Sheet Line Items, Reserve Study Components, and now the Blog posts and Contact Submissions.  
+One thing I'd like to note: Shared components have existed in the Common folder up to this point. I created a SharedComponent project like we did in the tutorials, but haven't moved anything there yet. I will keep it in case I make major changes in the future, but right now the shared data models exist in Common/Models and I didn't see a need to change that.  
   
-AI Usage: ChatGPT was used on and off to help with ideation and troubleshooting. It is responsible for the appearance of the BlogPostPage - It provided that code unprompted, and I thought it looked good enough to keep. All other code is written by me, with some suggestions by AI. I make notes of those suggestions in the comments.  
+AI Usage: This update mostly consisted of moving things around and following tutorials from the class. I used AI for some debugging and ideas during cleanup.
