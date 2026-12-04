@@ -1,6 +1,8 @@
 @page "/blog/{Id:guid}"
 @using Common.Interfaces
 
+@rendermode InteractiveWebAssembly
+
 @* Injecting the blog post DAL *@
 @inject IBlogPostDAL DAL
 
@@ -48,11 +50,15 @@
     private BlogPost? blogPost;
     // Tracks if the database call has completed
     private bool isLoading = true;
-    // Loads the blog post by id on parameter set
-    protected override async Task OnParametersSetAsync()
+    // Loads the blog post by id. Waits until after the first render to set data to prevent flashing pages
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        isLoading = true;
-        blogPost = await DAL.GetByIdAsync(Id);
-        isLoading = false;
+        if (firstRender)
+        {
+            isLoading = true;
+            blogPost = await DAL.GetByIdAsync(Id);
+            isLoading = false;
+            StateHasChanged();
+        }
     }
 }
