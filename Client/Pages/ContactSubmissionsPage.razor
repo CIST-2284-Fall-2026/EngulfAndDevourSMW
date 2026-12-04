@@ -6,7 +6,7 @@
 @* Injecting the DAL *@
 @inject IContactSubmissionDAL DAL
 
-@attribute [Authorize]
+@attribute [Authorize(Roles = "Admin")]
 
 <PageTitle>Submissions</PageTitle>
 
