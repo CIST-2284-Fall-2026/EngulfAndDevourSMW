@@ -17,7 +17,7 @@ namespace Server.Controllers
         }
         // Gets the submissions from the database and provides them at the URL as JSON
         [HttpGet]
-        [AllowAnonymous]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> GetAllAsync()
         {
             var submissions = await this.dal.GetAllSubmissionsAsync();
@@ -33,7 +33,7 @@ namespace Server.Controllers
         }
         // Deletes a submission from the database
         [HttpDelete("{id}")]
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteAsync(Guid id)
         {
             var submission = await this.dal.GetSubmissionByIdAsync(id);
